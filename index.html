@@ -246,10 +246,10 @@ footer nav{all:unset;display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
   <p class="lede">Beta testers get a free Pro key. Tell us your email and what you make beats in.</p>
   <form id="form">
     <input type="email" id="email" required placeholder="you@email.com" aria-label="Email">
-    <input type="text" id="setup" placeholder="Your DAW and controller" aria-label="Your DAW and controller">
+    <input type="text" id="setup" placeholder="Your DAW and controller" aria-label="Your DAW and controller"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button class="btn pri" type="submit">Join the beta</button>
   </form>
-  <p class="fine">This opens your email app with the sign-up filled in; just press send. We'll only email you about WorkFlo.</p>
+  <p class="fine">We'll only email you about WorkFlo.</p>
   <div class="ok" id="ok" hidden></div>
 </div></section>
 
@@ -312,11 +312,20 @@ const br=document.getElementById("bpm");br.addEventListener("input",()=>{bpm=+br
 /* screenshot tabs */
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b===t));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.v);}));
 
-/* beta form: opens the visitor's email app with the sign-up addressed to support@ */
-document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const em=document.getElementById("email").value.trim();const setup=document.getElementById("setup").value.trim()||"(not given)";
-const body=`Hi, I'd like to join the WorkFlo Sequence beta.\n\nEmail: ${em}\nMy DAW and controller: ${setup}\nComputer (Mac or Windows): `;
-location.href=`mailto:support@workflosequence.com?subject=${encodeURIComponent("WorkFlo beta sign-up")}&body=${encodeURIComponent(body)}`;
-const ok=document.getElementById("ok");ok.innerHTML=`Your email app should open with the sign-up ready to send. If it doesn't, email <a href="mailto:support@workflosequence.com?subject=WorkFlo%20beta%20sign-up">support@workflosequence.com</a> with your DAW and controller.`;ok.hidden=false;});
+/* beta form: sent straight to support@workflosequence.com through Web3Forms (free, 250 a month).
+   Paste the access key Web3Forms emails you between the quotes below. Until then the form falls back to email. */
+const FORM_KEY="";
+document.getElementById("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok"),btn=f.querySelector("button");
+const em=document.getElementById("email").value.trim(),setup=document.getElementById("setup").value.trim()||"(not given)";
+if(f.botcheck&&f.botcheck.checked)return;
+if(!FORM_KEY){location.href=`mailto:support@workflosequence.com?subject=${encodeURIComponent("WorkFlo beta sign-up")}&body=${encodeURIComponent(`Email: ${em}\nMy DAW and controller: ${setup}`)}`;return;}
+btn.disabled=true;btn.textContent="Sending…";
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:"WorkFlo beta sign-up",from_name:"WorkFlo Sequence website",email:em,replyto:em,"DAW and controller":setup})});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&j.success!==false){ok.textContent=`Thanks! ${em} is on the list for the January beta. We'll email you when it's ready.`;f.reset();}
+else throw new Error(j.message||"failed");}
+catch(err){ok.innerHTML=`That didn't go through. Please try again, or email <a href="mailto:support@workflosequence.com?subject=WorkFlo%20beta%20sign-up">support@workflosequence.com</a>.`;}
+ok.hidden=false;btn.disabled=false;btn.textContent="Join the beta";});
 }
 </script>
 
