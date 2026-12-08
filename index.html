@@ -314,7 +314,7 @@ document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{doc
 
 /* beta form: sent straight to support@workflosequence.com through Web3Forms (free, 250 a month).
    Paste the access key Web3Forms emails you between the quotes below. Until then the form falls back to email. */
-const FORM_KEY="";
+const FORM_KEY="0f11b27e-89a6-4bfa-9e2b-9e9f7eadc0d4";
 document.getElementById("form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,ok=document.getElementById("ok"),btn=f.querySelector("button");
 const em=document.getElementById("email").value.trim(),setup=document.getElementById("setup").value.trim()||"(not given)";
 if(f.botcheck&&f.botcheck.checked)return;
