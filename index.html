@@ -1,0 +1,323 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>WorkFlo Sequence</title><meta name="description" content="WorkFlo Sequence is a 16-pad beat maker and step sequencer for Mac and Windows. Load a song and Analyze puts its drum beat on your pads. Free to start; Pro is $39 in early access."><link rel="icon" href="images/icon.png"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: product landing page, following the owner's draft
+   IDEA the hardware itself: LED dot-matrix display and lit pads on a dark chassis
+   PICTURE a playable 16-step sequencer in the hero, plus a drawn app window lower down
+   COLOUR near-black violet ground, lilac ink, electric purple #a066ff, pale lit-pad #e9d9ff
+   TYPE Inter Tight 800 display + Inter text, JetBrains Mono for hardware labels
+   LAYOUT centred hero stack as drafted; two-column sections on laptop, single stack on phone */
+:root{color-scheme:dark;--bg:#0e0c14;--bg2:#13111b;--card:#181523;--line:#2a2538;--ink:#f3effa;--mute:#a49db4;--pu:#a066ff;--pu2:#7d45e6;--lit:#e9d9ff;--off:#221d30}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.eyebrow{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pu);margin-bottom:14px}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--pu)}
+.btn.pri{background:var(--pu);border-color:var(--pu);color:#fff}
+.btn.pri:hover{background:var(--pu2)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px "JetBrains Mono",monospace;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--off);color:var(--lit);font-style:normal;font-size:11px;letter-spacing:0}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 auto;padding:0;font-size:14px;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+.hero{text-align:center;padding-top:clamp(40px,6vw,72px);border-top:0}
+.mark{width:min(640px,100%);margin:0 auto;display:block}
+.seqline{display:flex;align-items:center;gap:18px;justify-content:center;margin:10px auto 0;max-width:560px;color:var(--ink);font:500 clamp(14px,2.2vw,20px) "JetBrains Mono",monospace;letter-spacing:.55em}
+.seqline::before,.seqline::after{content:"";flex:1;height:1px;background:var(--mute)}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:800;max-width:15ch;margin:44px auto 20px}
+.hero .lede{margin:0 auto}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 14px}
+.fine{font-size:13px;color:var(--mute)}
+.seq{max-width:860px;margin:32px 0 0;padding:clamp(14px,2.4vw,24px);border:2px solid var(--pu);border-radius:18px;background:var(--bg2);box-shadow:0 0 0 6px color-mix(in srgb,var(--pu) 12%,transparent);text-align:left}
+.seqtop{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.seqtop b{font:700 20px "JetBrains Mono",monospace}.seqtop small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mute)}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--pu);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:currentColor}
+.bpm{display:flex;align-items:center;gap:8px}
+.bpm input{width:110px;accent-color:var(--pu)}
+.pat{margin-left:auto}
+.grid{display:grid;grid-template-columns:44px repeat(16,minmax(0,1fr));gap:clamp(2px,.6vw,6px);align-items:center}
+.grid .lab{font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.cell{aspect-ratio:1;border-radius:clamp(3px,.5vw,6px);border:0;padding:0;background:var(--off);cursor:pointer;transition:background .08s}
+.cell:nth-child(17n+6),.cell:nth-child(17n+10),.cell:nth-child(17n+14){margin-left:clamp(0px,.6vw,6px)}
+.cell.on{background:#5a3f93}
+.cell.ph{box-shadow:inset 0 0 0 2px var(--pu)}
+.cell.on.ph{background:var(--lit)}
+.cell:hover{outline:1px solid var(--pu)}
+.seqhint{margin-top:12px;font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.two h2{margin-bottom:18px}.two .lede+.lede{margin-top:16px}
+.steps{display:grid;gap:12px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--lit);color:#1b1230;font:700 13px "JetBrains Mono",monospace}
+.steps p{color:var(--mute);font-size:14px;margin-top:4px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.feat{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.feat::before{content:"";display:block;width:12px;height:12px;border-radius:3px;background:var(--pu);margin-bottom:14px}
+.feat p{color:var(--mute);font-size:14px;margin-top:8px}
+.feat em{color:var(--lit);font-style:normal;font-weight:600}
+.app{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:#0b0a10;overflow:hidden}
+.app .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.app .bar i{width:11px;height:11px;border-radius:50%;background:var(--off)}
+.app .bar span{margin-left:10px}.app .bar b{margin-left:auto;color:var(--lit)}
+.appb{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.5fr);gap:18px;padding:18px}
+.kit{list-style:none;margin:0;padding:0;font-size:13px}
+.kit li{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;color:var(--mute)}
+.kit li.sel{background:var(--off);color:var(--ink)}
+.kit small{font-family:"JetBrains Mono",monospace;font-size:11px}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
+.pads div{aspect-ratio:1;border-radius:8px;background:var(--off);display:flex;align-items:flex-end;padding:6px;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.pads div.l{background:#5a3f93;color:var(--lit)}.pads div.hot{background:var(--lit);color:#1b1230}
+.lanes{display:grid;gap:8px;align-content:start}
+.lane{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;height:22px}
+.lane i{border-radius:3px;background:var(--off)}.lane i.v{background:var(--pu)}
+.mix{display:flex;gap:10px;align-items:flex-end;height:90px;margin-top:10px}
+.mix i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--lit),var(--pu2))}
+.caption{font-size:13px;color:var(--mute);margin-top:10px}
+.shot{margin:40px 0 0}
+.heroshot{max-width:1160px;margin:48px auto 0}
+.tabs+.shot{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tab{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--pu);border-color:var(--pu);color:#fff}
+#v-sample{margin-top:16px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 0 0 6px color-mix(in srgb,var(--pu) 10%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;list-style:none;padding:0}
+.chips li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.chips li.star{border-color:var(--pu)}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.plan.pro{border:2px solid var(--pu);box-shadow:0 0 0 6px color-mix(in srgb,var(--pu) 10%,transparent)}
+.tag{align-self:flex-start;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;background:var(--lit);color:#1b1230;padding:4px 8px;border-radius:5px;margin-bottom:12px}
+.amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.amt b{font:800 clamp(44px,6vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.amt span{color:var(--mute);font-size:14px}
+.plan ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:12px;align-items:baseline}
+.plan li::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--pu);transform:translateY(-1px)}
+.plan .btn{margin-top:auto;width:100%}
+.beta{text-align:center}
+.beta .lede{margin:14px auto 0}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;max-width:720px;margin:30px auto 10px}
+input[type=email],input[type=text]{height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+input::placeholder{color:#7d7590}
+.ok{max-width:720px;margin:24px auto 0;padding:18px;border:1px solid var(--pu);border-radius:12px;background:var(--card)}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pu);font:500 22px/1 "JetBrains Mono",monospace;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:20px;max-width:64ch}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;font-size:13px;color:var(--mute)}
+footer nav{all:unset;display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}.appb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kit{display:none}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.two,.price,.feats,footer .wrap,.appb{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:30px repeat(16,minmax(0,1fr))}.grid .lab{font-size:9px}.pat{margin-left:0}.seqline{letter-spacing:.35em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><i>WF</i>WORKFLO SEQUENCE</a>
+  <ul><li><a href="#analyze">Analyze</a></li><li><a href="#features">Features</a></li><li><a href="#controllers">Controllers</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn pri" href="#beta">Join the beta</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <svg class="mark" id="mark" role="img" aria-label="WorkFlo"></svg>
+  <div class="seqline">SEQUENCE</div>
+  <h1>Get the beat down fast, on pads, in any DAW, with any controller.</h1>
+  <p class="lede">WorkFlo Sequence™ is a 16-pad beat maker and step sequencer for Mac and Windows. Load a song and Analyze puts its drum beat on your pads, ready to flip.</p>
+  <div class="ctas"><a class="btn pri" href="#beta">Join the free beta</a><a class="btn" href="#pricing">See pricing</a></div>
+  <p class="fine">Free to start · Pro is $39 in early access · Mac and Windows, AU and VST3</p>
+
+  <figure class="shot heroshot">
+    <img src="shot-steps.png" width="1313" height="935" alt="WorkFlo Sequence on Mac: sound library and 16 color-coded pads on the left, a step grid with colored rows for each pad, and a velocity lane below">
+  </figure>
+</div></header>
+
+<section class="band" id="analyze"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Analyze</p>
+    <h2>Hear a beat you love? Put it on your pads.</h2>
+    <p class="lede">Load a song and WorkFlo learns its drums: the tempo, the key, the swing, and a pattern for every drum, hat rolls included. You get an editable pattern, not a sample, so you can change every hit and make it yours.</p>
+    <p class="lede">WorkFlo Free includes 3 Analyze runs. Pro makes it unlimited.</p>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Load a song</h3><p>Drop in an audio file of a track you have the rights to use.</p></div></li>
+    <li><div><h3>WorkFlo learns the drums</h3><p>Tempo, key, swing and each drum's pattern, with its timing feel.</p></div></li>
+    <li><div><h3>Flip it on the pads</h3><p>The pattern lands on your pads, or builds a song arrangement. Only the pattern is kept, never the audio.</p></div></li>
+  </ol>
+</div>
+<div class="wrap"><figure class="shot">
+  <img src="shot-analyze.png" width="1314" height="934" loading="lazy" alt="WorkFlo Sequence Analyze view: a drop zone for MP3, WAV, M4A, AIFF or FLAC files, sensitivity and keep sliders, steady or flexible grid, and buttons to put the result in a pattern or build the song">
+  <figcaption class="caption">Analyze view: drop in an MP3, WAV, M4A, AIFF or FLAC, set sensitivity and grid feel, then put the beat in a pattern or build the whole song.</figcaption>
+</figure></div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <p class="eyebrow">Everything in one place</p>
+  <h2>A full beat-making workflow, from first hit to finished file.</h2>
+  <div class="feats">
+    <div class="feat"><h3>Pads and steps</h3><p>16 pads in 4 groups, 16 patterns of 1 to 4 bars, per-step velocity, pitch, length and rolls, a piano roll and automation.</p></div>
+    <div class="feat"><h3>Play it live</h3><p>Keys and Chords pad modes locked to your key, an arpeggiator, note repeat, loop rolls, humanize, and recording with quantize.</p></div>
+    <div class="feat"><h3>Sounds that work right away</h3><p>Built-in drums, 808s, bass, keys, pads and leads, a starter pack, and a browser for your own sample libraries.</p></div>
+    <div class="feat"><h3>Sampling</h3><p>Chop samples onto pads, fit loops to the tempo, record from an input and resample your own beat. <em>Pro</em></p></div>
+    <div class="feat"><h3>Mix it</h3><p>A channel strip per sound with drive, compressor, reverb and delay, a dynamic EQ with presets, and a master limiter.</p></div>
+    <div class="feat"><h3>Song mode and export</h3><p>Arrange patterns into a song of up to 64 parts, then export WAV and MIDI. Stems and MP3 come with Pro.</p></div>
+  </div>
+
+  <figure class="shot">
+    <img src="shot-sample.png?v=2" width="1312" height="930" loading="lazy" alt="WorkFlo Sequence Sample view: a bass loop waveform cut into 11 transient slices, with the slices laid out across the pads on the left">
+    <figcaption class="caption">Sample view: slice a loop by transients, fit it to tempo, and the slices land on your pads ready to play.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+  <p class="eyebrow">Try it</p>
+  <h2>Tap out a pattern right here.</h2>
+  <p class="lede" style="margin-top:14px">A quick browser demo of the step grid, not the app itself. WorkFlo adds 16 pads in 4 groups, sampling, mixing, song mode and Analyze.</p>
+  <div class="seq" aria-label="Playable step sequencer">
+    <div class="seqtop">
+      <button class="play" id="play" aria-label="Play pattern"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <div class="bpm"><b id="bpmv">140</b><small>BPM</small><input type="range" id="bpm" min="70" max="180" value="140" aria-label="Tempo"></div>
+      <div class="pat"><small>PATTERN</small> <b>01</b></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="seqhint">A drill groove at 140 with sliding 808s and a hat roll. Press play, then tap any step to change it. Sounds come from WorkFlo's built-in drum engine, recreated here in your browser.</p>
+  </div>
+</div></section>
+
+<section class="band" id="controllers"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Any controller</p>
+    <h2>Bring the pads you already own.</h2>
+    <p class="lede">WorkFlo works with any MIDI controller through MIDI Learn and MIDI clock. Some get deeper support out of the box, with lights and modes that follow the screen.</p>
+    <ul class="chips"><li>Akai Fire</li><li>Akai APC40</li><li>Maschine Mikro MK3</li><li>Numark Mixtrack 3</li><li>Akai MPD18</li><li>M-Audio Oxygen 25 and Oxygen Pro</li><li>Akai MPK mini</li><li>Arturia MiniLab and BeatStep</li><li>Any MIDI controller</li></ul>
+  </div>
+  <div>
+    <p class="eyebrow">Any DAW</p>
+    <h2>On its own, or inside your project.</h2>
+    <p class="lede">Run WorkFlo as a standalone app, or load it as an AU or VST3 plugin. It follows your DAW's tempo, loops and arrangement. The MIDI-only version drives your own instruments.</p>
+    <ul class="chips"><li>Logic Pro</li><li>Ableton Live</li><li>FL Studio</li><li>Reaper</li><li>Cubase</li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <p class="eyebrow">Pricing</p>
+  <h2>Start free. Upgrade once, keep it.</h2>
+  <p class="lede" style="margin-top:14px">No subscription. Early-access buyers get version 1.0 and every 1.x update free.</p>
+  <div class="price">
+    <div class="plan">
+      <h3>WorkFlo Free</h3>
+      <div class="amt"><b>$0</b></div>
+      <p class="fine">Everything you need to make beats.</p>
+      <ul><li>Standalone app for Mac and Windows</li><li>16 pads, 4 groups, patterns and song mode</li><li>Key lock, chord pads and the arpeggiator</li><li>Built-in sounds and your own sample libraries</li><li>Any MIDI controller</li><li>WAV and MIDI export</li><li>3 Analyze runs</li></ul>
+      <a class="btn" href="#beta">Join the free beta</a>
+    </div>
+    <div class="plan pro">
+      <span class="tag">EARLY ACCESS</span>
+      <h3>WorkFlo Pro</h3>
+      <div class="amt"><b>$39</b><span>one-off, $59 at version 1.0</span></div>
+      <p class="fine">Everything in Free, plus:</p>
+      <ul><li>Unlimited Analyze</li><li>Sampling: chop, record and resample</li><li>AU and VST3 plugins for your DAW</li><li>Stems and MP3 export</li><li>Discounts on future sound packs</li><li>Every 1.x update included</li></ul>
+      <a class="btn pri" href="#beta">Get notified when it opens</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band beta" id="beta"><div class="wrap">
+  <p class="eyebrow">Closed beta, January 2027</p>
+  <h2>Make beats with it before anyone else.</h2>
+  <p class="lede">Beta testers get a free Pro key. Tell us your email and what you make beats in.</p>
+  <form id="form">
+    <input type="email" id="email" required placeholder="you@email.com" aria-label="Email">
+    <input type="text" id="setup" placeholder="Your DAW and controller" aria-label="Your DAW and controller">
+    <button class="btn pri" type="submit">Join the beta</button>
+  </form>
+  <p class="fine">This opens your email app with the sign-up filled in; just press send. We'll only email you about WorkFlo.</p>
+  <div class="ok" id="ok" hidden></div>
+</div></section>
+
+<section class="band" id="faq"><div class="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2 style="margin-bottom:20px">Questions</h2>
+  <details><summary>Which computers does it run on?</summary><p>Mac (Apple silicon and Intel) and Windows. Each comes as a standalone app plus plugins: AU and VST3 on Mac, VST3 on Windows. Phone versions are in the works.</p></details>
+  <details><summary>Do I need a controller?</summary><p>No. You can click pads and steps with a mouse or play from your computer keyboard. A controller makes it faster and more fun, and any MIDI controller works.</p></details>
+  <details><summary>Is Pro a subscription?</summary><p>No. Pro is a one-off purchase: $39 during early access, $59 once version 1.0 ships. It includes every 1.x update.</p></details>
+  <details><summary>What does Analyze keep from a song?</summary><p>Only what it learns: tempo, key, swing and the drum pattern. The audio itself is never stored or used in your beat. Analyze songs you have the rights to use.</p></details>
+  <details><summary>Can I use what I make commercially?</summary><p>Yes. Beats you make are yours, and the built-in sounds are generated by WorkFlo, so they're safe to release. Samples you bring in follow their own licences.</p></details>
+  <details><summary>What file does WorkFlo save?</summary><p>Its own beat file (.flo), which opens on every version of WorkFlo. Export to WAV and MIDI on Free, plus stems and MP3 on Pro.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><p>© 2026 WorkFlo Sequence · <a href="mailto:support@workflosequence.com">support@workflosequence.com</a></p><nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:support@workflosequence.com">Support</a></nav></div>
+  <p>Maschine, Akai and other product names are trademarks of their owners. WorkFlo is not affiliated with or endorsed by them. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+</div></footer>
+
+<script>
+{
+/* LED wordmark */
+const G={W:["10001","10001","10001","10101","10101","10101","01010"],O:["01110","10001","10001","10001","10001","10001","01110"],R:["11110","10001","10001","11110","10100","10010","10001"],K:["10001","10010","10100","11000","10100","10010","10001"],F:["11111","10000","10000","11110","10000","10000","10000"],L:["10000","10000","10000","10000","10000","10000","11111"]};
+const word="WORKFLO",cs=10,gap=2;let dots="",x=4;
+for(const ch of word){G[ch].forEach((row,r)=>[...row].forEach((v,c)=>{dots+=`<rect x="${x+c*cs}" y="${4+r*cs}" width="${cs-gap}" height="${cs-gap}" rx="2" fill="${v==="1"?"var(--lit)":"var(--off)"}"${v==="1"?' class="d"':""}/>`;}));x+=6*cs;}
+const mark=document.getElementById("mark");const MW=x-cs+4,MH=7*cs+6;
+mark.setAttribute("viewBox",`0 0 ${MW} ${MH}`);
+mark.innerHTML=`<defs><filter id="gl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs><g filter="url(#gl)" opacity=".55">${dots.replace(/fill="var\(--off\)"/g,'fill="none"').replace(/var\(--lit\)/g,"#a066ff")}</g><g>${dots}</g>`;
+
+/* sequencer */
+const rows=[["Kick","1000000000100000"],["Snare","0000000010000001"],["Hat","1010100110101011"],["808","1000001000100100"],["Perc","0000000100000100"]];
+const grid=document.getElementById("grid");
+grid.innerHTML=rows.map((r,i)=>`<span class="lab">${r[0]}</span>`+[...r[1]].map((v,s)=>`<button class="cell${v==="1"?" on":""}" data-r="${i}" data-s="${s}" aria-label="${r[0]} step ${s+1}" aria-pressed="${v==="1"}"></button>`).join("")).join("");
+const cells=[...grid.querySelectorAll(".cell")];
+const at=(r,s)=>cells[r*16+s];
+grid.addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;c.classList.toggle("on");c.setAttribute("aria-pressed",c.classList.contains("on"));if(!playing){ensure();voice(+c.dataset.r,ac.currentTime,+c.dataset.s);}});
+let ac=null,out=null,nbuf=null,shaper=null,last8=null,playing=false,step=0,next=0,timer=null,bpm=140;
+const ensure=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.15;out=ac.createGain();out.gain.value=.8;out.connect(comp).connect(ac.destination);nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}catch(e){ac=null;}}if(ac&&ac.state==="suspended")ac.resume();};
+const env=(t,g,d)=>{const v=ac.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.002);v.gain.exponentialRampToValueAtTime(.0001,t+d);return v;};
+const nz=(t,d,type,f,q,g)=>{const n=ac.createBufferSource();n.buffer=nbuf;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;n.connect(fl).connect(env(t,g,d)).connect(out);n.start(t,Math.random()*.5);n.stop(t+d+.02);};
+const osc=(t,type,f1,f2,glide,d,g,dest)=>{const o=ac.createOscillator(),v=env(t,g,d);o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+glide);o.connect(v).connect(dest||out);o.start(t);o.stop(t+d+.02);return v;};
+const drive=()=>{if(!shaper){shaper=ac.createWaveShaper();const c=new Float32Array(1024);for(let i=0;i<1024;i++)c[i]=Math.tanh(2.5*(i/511.5-1));shaper.curve=c;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;shaper.connect(lp).connect(out);}return shaper;};
+/* hat accents, a ghost snare, 808 notes with slides, and a hat roll */
+const vel={1:{15:.45},2:[1,.5,.85,.5,.95,.5,.6,.75,1,.5,.85,.5,.95,.7,.8,.65]};
+const bass={0:[43.65,43.65,.01,1.1],6:[87.31,43.65,.12,.9],10:[51.91,51.91,.01,.6],13:[58.27,38.89,.08,.9]};
+const roll={14:3};
+const voice=(r,t,s)=>{if(!ac)return;const vr=vel[r],v=vr?(Array.isArray(vr)?vr[s]:(vr[s]??1)):1;
+if(r===0){osc(t,"sine",170,48,.07,.45,v);nz(t,.012,"highpass",3000,.7,.25*v);}
+if(r===1){[0,.011,.023].forEach((o,i)=>nz(t+o,i===2?.22:.03,"bandpass",1400,1.2,.7*v));osc(t,"triangle",240,170,.03,.12,.35*v);}
+if(r===2){const n=roll[s]||1,dt=60/bpm/4/n;for(let i=0;i<n;i++)nz(t+i*dt,.045,"highpass",7500,.8,.32*v*(n>1?.6+.4*i/n:1));}
+if(r===3){const b=bass[s]||[43.65,43.65,.01,.8];if(last8){try{last8.gain.cancelScheduledValues(t);last8.gain.setTargetAtTime(.0001,t,.015);}catch(e){}}last8=osc(t,"sine",b[0],b[1],b[2],b[3],.75*v,drive());}
+if(r===4){osc(t,"triangle",1750,1650,.01,.05,.35*v);nz(t,.02,"bandpass",2500,3,.25*v);}};
+const draw=s=>{cells.forEach(c=>c.classList.toggle("ph",+c.dataset.s===s));};
+const tick=()=>{while(next<ac.currentTime+.1){const s=step,t=next;rows.forEach((_,r)=>{if(at(r,s).classList.contains("on"))voice(r,t,s);});setTimeout(()=>playing&&draw(s),Math.max(0,(t-ac.currentTime)*1000));next+=60/bpm/4;step=(step+1)%16;}};
+const icon=document.getElementById("playIcon"),pb=document.getElementById("play");
+pb.addEventListener("click",()=>{ensure();if(!ac)return;playing=!playing;if(playing){step=0;next=ac.currentTime+.05;timer=setInterval(tick,25);icon.innerHTML='<path d="M3 2h4v12H3zM9 2h4v12H9z"/>';pb.setAttribute("aria-label","Stop pattern");}else{clearInterval(timer);draw(-1);icon.innerHTML='<path d="M4 2l10 6-10 6z"/>';pb.setAttribute("aria-label","Play pattern");}});
+const br=document.getElementById("bpm");br.addEventListener("input",()=>{bpm=+br.value;document.getElementById("bpmv").textContent=bpm;});
+
+
+/* screenshot tabs */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b===t));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.v);}));
+
+/* beta form: opens the visitor's email app with the sign-up addressed to support@ */
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const em=document.getElementById("email").value.trim();const setup=document.getElementById("setup").value.trim()||"(not given)";
+const body=`Hi, I'd like to join the WorkFlo Sequence beta.\n\nEmail: ${em}\nMy DAW and controller: ${setup}\nComputer (Mac or Windows): `;
+location.href=`mailto:support@workflosequence.com?subject=${encodeURIComponent("WorkFlo beta sign-up")}&body=${encodeURIComponent(body)}`;
+const ok=document.getElementById("ok");ok.innerHTML=`Your email app should open with the sign-up ready to send. If it doesn't, email <a href="mailto:support@workflosequence.com?subject=WorkFlo%20beta%20sign-up">support@workflosequence.com</a> with your DAW and controller.`;ok.hidden=false;});
+}
+</script>
+
+</body></html>
